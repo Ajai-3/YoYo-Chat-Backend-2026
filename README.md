@@ -12,6 +12,8 @@ YoYo Chat Backend is a modern, event-driven microservices architecture designed 
 * **Observability & Monitoring**: `Grafana` | `Grafana Loki`
 * **DevOps & Infrastructure**: `Docker` | `Docker Compose` | `Kubernetes` | `Terraform`
 
+![YoYo Chat Architecture](docs/images/tech_stack_diagram.png)
+
 ---
 
 ## System Design
