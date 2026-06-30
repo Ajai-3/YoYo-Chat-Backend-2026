@@ -9,27 +9,27 @@ YoYo Chat Backend is a modern, event-driven microservices architecture designed 
 This project is built using a modern, distributed microservices stack designed for high throughput, real-time messaging, and comprehensive observability.
 
 ### Languages & Runtimes
-- Go - Used for core high-performance services like gateways and message handlers.
-- Node.js & TypeScript - Used for business logic services.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original.svg" width="20" height="20" align="absbottom" /> **Go** - Used for core high-performance services like gateways and message handlers.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" width="20" height="20" align="absbottom" /> **Node.js** & <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" width="20" height="20" align="absbottom" /> **TypeScript** - Used for business logic services.
 
 ### Storage & Search
-- PostgreSQL - Stores credentials, session data, and normalized core profile tables.
-- MongoDB - Stores chat histories, channels, and conversation collections.
-- Elasticsearch - Handles high-performance search across messages, chats, and directory users.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" width="20" height="20" align="absbottom" /> **PostgreSQL** - Stores credentials, session data, and normalized core profile tables.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" width="20" height="20" align="absbottom" /> **MongoDB** - Stores chat histories, channels, and conversation collections.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/elasticsearch/elasticsearch-original.svg" width="20" height="20" align="absbottom" /> **Elasticsearch** - Handles high-performance search across messages, chats, and directory users.
 
 ### Middleware & Real-Time
-- RabbitMQ - Acts as the event bus for async CQRS synchronization.
-- Redis - Used for fast caching, state management, and active user presence tracking.
-- WebSockets - Full-duplex connection channel for instant messaging features.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rabbitmq/rabbitmq-original.svg" width="20" height="20" align="absbottom" /> **RabbitMQ** - Acts as the event bus for async CQRS synchronization.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" width="20" height="20" align="absbottom" /> **Redis** - Used for fast caching, state management, and active user presence tracking.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/socketio/socketio-original.svg" width="20" height="20" align="absbottom" /> **WebSockets** - Full-duplex connection channel for instant messaging features.
 
 ### Observability & Monitoring
-- Grafana - Visualization dashboard for metrics, logs, and alerts.
-- Grafana Loki - Scalable, multi-tenant log aggregation system.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/grafana/grafana-original.svg" width="20" height="20" align="absbottom" /> **Grafana** - Visualization dashboard for metrics, logs, and alerts.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/grafana/grafana-original.svg" width="20" height="20" align="absbottom" /> **Grafana Loki** - Scalable, multi-tenant log aggregation system.
 
 ### DevOps & Infrastructure
-- Docker & Docker Compose - Simplified multi-container local execution environment.
-- Kubernetes - Container orchestration with base and overlays configurations.
-- Terraform - Infrastructure as Code for infrastructure provisioning.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" width="20" height="20" align="absbottom" /> **Docker** & **Docker Compose** - Simplified multi-container local execution environment.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg" width="20" height="20" align="absbottom" /> **Kubernetes** - Container orchestration with base and overlays configurations.
+- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/terraform/terraform-original.svg" width="20" height="20" align="absbottom" /> **Terraform** - Infrastructure as Code for infrastructure provisioning.
 
 ---
 
