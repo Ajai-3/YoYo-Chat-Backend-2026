@@ -2,7 +2,7 @@
   
   # 🚀 YoYo Chat Backend
   
-  [![Tech Stack](https://img.shields.io/badge/Architecture-Microservices-blueviolet?style=for-the-badge)]()
+  [![Architecture](https://img.shields.io/badge/Architecture-Microservices-blueviolet?style=for-the-badge)]()
   [![Messaging](https://img.shields.io/badge/Messaging-Real--time-ff69b4?style=for-the-badge)]()
   [![Pattern](https://img.shields.io/badge/Pattern-CQRS-informational?style=for-the-badge)]()
 
@@ -14,36 +14,46 @@
 
 ---
 
-## 🛠️ The Tech Stack
+## 🛠️ Tech Stack & System Architecture
 
-Our platform leverages a modern distributed systems stack engineered for speed, high availability, and horizontal scaling:
+This project is built using a modern, distributed microservices stack designed for high throughput, real-time messaging, and comprehensive observability.
 
-<div align="center">
+### Languages & Runtimes
+- **Go** ![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) — Used for core high-performance services like gateways and message handlers.
+- **Node.js & TypeScript** ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white) — Used for business logic services.
 
-| Component | Technology | Description |
-| :--- | :--- | :--- |
-| **Runtimes & Languages** | ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white) | Safe type systems and efficient asynchronous request execution. |
-| **Relational Store** | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white) | Secures primary write targets, authentication, and core profiles. |
-| **NoSQL Store** | ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=flat-square&logo=mongodb&logoColor=white) | Scalable message histories, conversations, and read-views. |
-| **Event Bus** | ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white) | High-speed message queue handling asynchronous CQRS replication. |
-| **Caching & Pub/Sub** | ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) | Handles user session states and active user presence lists. |
-| **DevOps & Infrastructure** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white) | Continuous deployment, automated scaling, and infrastructure as code. |
+### Storage & Search
+- **PostgreSQL** ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white) — Stores credentials, session data, and normalized core profile tables.
+- **MongoDB** ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=flat-square&logo=mongodb&logoColor=white) — Stores chat histories, channels, and conversation collections.
+- **Elasticsearch** ![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white) — Handles high-performance search across messages, chats, and directory users.
 
-</div>
+### Middleware & Real-Time
+- **RabbitMQ** ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white) — Acts as the event bus for async CQRS synchronization.
+- **Redis** ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) — Used for fast caching, state management, and active user presence tracking.
+- **WebSockets** ![WebSockets](https://img.shields.io/badge/WebSockets-010101?style=flat-square&logo=socketdotio&logoColor=white) — Full-duplex connection channel for instant messaging features.
+
+### Observability & Monitoring
+- **Grafana** ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white) — Visualization dashboard for metrics, logs, and alerts.
+- **Grafana Loki** ![Loki](https://img.shields.io/badge/Loki-F46800?style=flat-square&logo=grafana&logoColor=white) — Scalable, multi-tenant log aggregation system.
+
+### DevOps & Infrastructure
+- **Docker** ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) & **Docker Compose** — Simplified multi-container local execution environment.
+- **Kubernetes** ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) — Container orchestration with base and overlays configs.
+- **Terraform** ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white) — Infrastructure as Code for infrastructure provisioning.
 
 ---
 
-## 🗺️ System Design & Architecture
+## 🎨 System Design & Architecture Diagrams
 
-### 1. High-Level Blueprint
-The complete flow of commands, events, and gateway routes across the system:
+### 1. High-Level System Design Layout
+The visual blueprint representing user interactions, gateways, microservice boundaries, and message queue connections:
 
 <p align="center">
-  <img src="images/system-design.jpeg" alt="System Design Specs" width="85%" />
+  <img src="images/system-design.jpeg" alt="System Design Diagram" width="85%" />
 </p>
 
-### 2. Service Micro-Architecture
-How the databases and individual services interface with one another:
+### 2. Service Micro-Architecture Flow
+Detailing the microservice stack boundaries, database splits, and deployment frameworks:
 
 <p align="center">
   <img src="docs/images/tech_stack_diagram.png" alt="Microservice Architecture" width="85%" />
@@ -53,7 +63,7 @@ How the databases and individual services interface with one another:
 
 ## 💡 Architecture & CQRS Mechanics
 
-We implement **Command Query Responsibility Segregation (CQRS)** to decouple heavy write transactions from highly frequent reads.
+We implement **Command Query Responsibility Segregation (CQRS)** to separate heavy write transactions from highly frequent reads.
 
 > [!NOTE]
 > All write events are pushed to PostgreSQL or MongoDB, which publish synchronization messages onto **RabbitMQ**. Background workers consume these events to populate highly denormalized read-views (e.g. `conversation_view` and `user_search_view`) instantly.
