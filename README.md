@@ -2,17 +2,17 @@
 
 YoYo Chat Backend is a modern, event-driven microservices architecture designed for low-latency real-time messaging, scalable group communication, and secure account management.
 
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=flat-square&logo=mongodb&logoColor=white) ![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white) ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
+
 ---
 
 ## Tech Stack
 
-* **Backend Core**: `Go` | `Node.js` | `TypeScript`
-* **Data Storage & Search**: `PostgreSQL` | `MongoDB` | `Elasticsearch` | `Redis`
-* **Message Broker & Real-Time**: `RabbitMQ` | `WebSockets`
-* **Observability & Monitoring**: `Grafana` | `Grafana Loki`
-* **DevOps & Infrastructure**: `Docker` | `Docker Compose` | `Kubernetes` | `Terraform`
-
-![YoYo Chat Architecture](docs/images/tech_stack_diagram.png)
+* **Backend Core**: Go, Node.js, TypeScript
+* **Data Storage & Search**: PostgreSQL, MongoDB, Elasticsearch, Redis
+* **Message Broker & Real-Time**: RabbitMQ, WebSockets
+* **Observability & Monitoring**: Grafana, Grafana Loki
+* **DevOps & Infrastructure**: Docker, Docker Compose, Kubernetes, Terraform
 
 ---
 
