@@ -6,27 +6,11 @@ YoYo Chat Backend is a modern, event-driven microservices architecture designed 
 
 ## Tech Stack
 
-* **Backend Core**: Go, Node.js, TypeScript
-* **Data Storage & Search**: PostgreSQL, MongoDB, Elasticsearch, Redis
-* **Message Broker**: RabbitMQ, WebSockets
-* **Monitoring & Observability**: Grafana, Grafana Loki
-* **DevOps & Infra**: Docker, Docker Compose, Kubernetes, Terraform
-
-<p align="left">
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original.svg" alt="Go" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/elasticsearch/elasticsearch-original.svg" alt="Elasticsearch" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rabbitmq/rabbitmq-original.svg" alt="RabbitMQ" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" alt="Redis" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/socketio/socketio-original.svg" alt="WebSockets" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/grafana/grafana-original.svg" alt="Grafana" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes" width="32" height="32" style="margin-right: 8px;" />
-  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/terraform/terraform-original.svg" alt="Terraform" width="32" height="32" />
-</p>
+* **Backend Core**: `Go` | `Node.js` | `TypeScript`
+* **Data Storage & Search**: `PostgreSQL` | `MongoDB` | `Elasticsearch` | `Redis`
+* **Message Broker & Real-Time**: `RabbitMQ` | `WebSockets`
+* **Observability & Monitoring**: `Grafana` | `Grafana Loki`
+* **DevOps & Infrastructure**: `Docker` | `Docker Compose` | `Kubernetes` | `Terraform`
 
 ---
 
