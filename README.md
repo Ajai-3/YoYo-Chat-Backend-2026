@@ -1,107 +1,113 @@
 # YoYo Chat Backend
 
-YoYo Chat Backend is a modern, event-driven microservices architecture designed for real-time messaging, scalable group communication, and low-latency interaction. Built with a separation of concerns (CQRS pattern) to ensure independent scalability of reads and writes.
+YoYo Chat Backend is a modern, event-driven microservices architecture designed for low-latency real-time messaging, scalable group communication, and secure account management. It leverages a CQRS (Command Query Responsibility Segregation) pattern with asynchronous event synchronization to maintain high performance at scale.
 
 ---
 
-## 🏗️ Architecture & Tech Stack
+## 🛠️ Tech Stack & Technologies Used
 
-![YoYo Chat Architecture](docs/images/tech_stack_diagram.png)
+We utilize a modern, production-ready stack designed for microservice interoperability and high-throughput real-time communication:
 
-### Technologies Used
+### Languages & Runtimes
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 
-- **Runtime & Languages**: Node.js / TypeScript (or Go/Python depending on microservice implementations)
-- **Primary Databases**:
-  - **PostgreSQL**: Relational database securing Auth credentials and primary User models.
-  - **MongoDB**: High-throughput document database storing Conversations, Message histories, and denormalized read-views.
-- **Message Broker**:
-  - **RabbitMQ**: Asynchronous message bus facilitating event-driven CQRS syncing across services.
-- **Real-Time Layer**:
-  - **WebSockets**: Handled by a dedicated Socket Gateway for instant typing indicators, delivery statuses, and active presence.
-- **Infrastructure & Deployment**:
-  - **Docker & Docker Compose**: Unified local development environments.
-  - **Kubernetes (k8s)**: Container orchestration with base and overlay configurations for production.
-  - **Terraform (IAC)**: Declarative infrastructure management.
+### Databases & Cache
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+
+### Message Broker & Real-Time
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white)
+![WebSockets](https://img.shields.io/badge/WebSockets-010101?style=for-the-badge&logo=socketdotio&logoColor=white)
+
+### Devops & Infrastructure
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white)
 
 ---
 
-## 📑 System Design & CQRS
+## 🎨 System Design & Architecture
 
-This project employs a **CQRS (Command Query Responsibility Segregation)** pattern to keep write operations normalized and clean, while serving fast, pre-joined (denormalized) read-views to the client.
+Here is the high-level system design diagram representing the overall service connections, message flows, and CQRS synchronization:
 
-```
-[ Client ] ──(REST/WS)──> [ API / WebSocket Gateways ]
-                                 │
-                   ┌─────────────┴─────────────┐
-                   ▼                           ▼
-            [ Write Service ]            [ Read Service ]
-            (Normalize Writes)           (Denormalized Views)
-                   │                           ▲
-             (Postgres/Mongo)                  │
-                   │                           │
-                   ▼                           │
-             [ Pub Event ] ──> [ RabbitMQ ] ───┘
-```
+### System Design Spec
+![System Design](images/system-design.jpeg)
 
-### Database Mapping
+### Microservices Tech Stack Architecture
+![YoYo Chat Architecture Details](docs/images/tech_stack_diagram.png)
 
-| Service | Store | Tables / Collections | Role / Details |
+---
+
+## 📑 Architecture Overview & CQRS
+
+This project separates read queries from write operations using **CQRS**. Write databases are normalized to guarantee consistency, while read databases serve pre-constructed, flat JSON schemas for near-zero query times.
+
+### Service Database Blueprint
+
+| Service | Store | Tables / Collections | Purpose |
 | :--- | :--- | :--- | :--- |
-| **Auth Service** | PostgreSQL | `auth` | Stores encrypted passwords, linked to User IDs |
-| **User Service (Write)** | PostgreSQL | `users` | Single source of truth for profiles (normalized) |
-| **User Service (Read)** | PostgreSQL | `user_search_view` | Denormalized view with trigram indexes for fast user lookup |
-| **Chat Service (Write)** | MongoDB | `conversations`, `conversation_members`, `messages` | Write-optimized normalized collections |
-| **Chat Service (Read)** | MongoDB | `conversation_view` | Rebuilt on events to serve direct/group previews |
+| **Auth Service** | PostgreSQL | `auth` | Stores encrypted passwords, credentials, and verification status. |
+| **User Service (Write)** | PostgreSQL | `users` | Normalized profiles containing usernames, display names, and avatars. |
+| **User Service (Read)** | PostgreSQL | `user_search_view` | Denormalized view with trigram indexes for instantaneous user lookups. |
+| **Chat Service (Write)** | MongoDB | `conversations`, `conversation_members`, `messages` | Write-optimized, relational-document-based messaging records. |
+| **Chat Service (Read)** | MongoDB | `conversation_view` | Pre-computed lists of channels, last-message previews, and unread counts. |
 
 ---
 
-## ⚡ Core Features
+## ⚡ Application Features
 
-### 🔐 Authentication
-- **Secure Signup & Login**: Username/Email login backed by bcrypt/argon2 hashing.
-- **JWT Authentication**: Stateless token-based security via Gateway routing.
-- **Verification Flows**: Email confirmation tokens, OTPs, and password recovery.
+### 🔐 Auth Service
+- **Authentication & Registration**: Custom credential-based signup with validation.
+- **Stateless Session Control**: Decoupled JWT generation and validation at the Gateway.
+- **Recovery & Verification**: Automated account verification links, forgot password OTPs, and password rotation.
 
-### 💬 Messaging & Real-Time
-- **Rich Conversations**: Support for text, images, and attachments.
-- **Real-Time Indicators**: Dynamic typing indicators, presence, and instant push updates.
-- **Receipt Tracking**: `Sent` ➜ `Delivered` ➜ `Read` statuses per participant.
-- **Interactive Chat**: Threaded message replies (`replyTo`) and soft-deletes (`deletedAt`).
-- **Scalable Pagination**: Cursor-based history loading to handle large message feeds.
+### 👤 User & Contacts Service
+- **Dynamic Search**: Instant profile queries using trigram indices.
+- **Relationships**: Simple buddy lists and contact additions/removals.
+- **Safety**: Fully integrated user blocking/unblocking.
 
-### 👥 Channels & Groups
-- **Direct Messaging**: Simple one-to-one chats.
-- **Advanced Groups**: Group creation, member lists, invites, promotions to admins, and demotions.
+### 💬 Conversations & Groups Service
+- **Direct Messaging**: One-on-one private threads.
+- **Channels**: Multi-member group creation, updates, and role/membership modifications.
+- **Admin System**: Promote/demote mechanics to easily manage room hierarchies.
+
+### ✉️ Messaging Service
+- **Rich Message Schema**: Text messages, image uploads, and generic attachments.
+- **State Notifications**: Active presence indicators and live typing indicators via WebSockets.
+- **Delivery Receipts**: Message status lifecycle (`Sent` -> `Delivered` -> `Read`).
+- **Replies & History**: Direct threaded replies (`replyTo`) and paginated message loads.
 
 ---
 
-## 🧭 Project Structure
+## 🧭 Project Layout
 
 ```bash
-├── .github/                 # CI/CD deployment pipelines
-├── api-gateway/             # Ingress API routing & rate-limiting gateway
-├── websocket-gateway/       # Real-time WebSocket connection manager
-├── services/                # Individual core microservices
-│   ├── auth-service/        # Handles registration, login, JWT validation
-│   ├── user-service/        # Profile updates, contact lists, user search
-│   ├── chat-service/        # Direct & group messaging engine
-│   ├── search-service/      # Elasticsearch-driven deep message searches
-│   └── email-service/       # System email and notification broadcaster
-├── docs/                    # API Specs, Database designs, Architecture guides
-├── infra/                   # Terraform IaC files
-└── k8s/                     # Kubernetes manifest files (base, overlays)
+├── .github/                 # CI/CD pipelines (GitHub Actions)
+├── api-gateway/             # Main HTTP entrance, rate-limiter, and Router
+├── websocket-gateway/       # Real-time WebSocket multiplexer
+├── services/                # Backend microservices
+│   ├── auth-service/        # Handlers for credentials, auth logs, JWTs
+│   ├── user-service/        # profile settings, contact links, search views
+│   ├── chat-service/        # Main message logs, room allocations
+│   ├── search-service/      # Elasticsearch search capabilities
+│   └── email-service/       # Notification routing and email dispatchers
+├── docs/                    # Architecture documents, API checklists, DB schemas
+├── infra/                   # Terraform environments (dev, prod)
+└── k8s/                     # Kubernetes resource manifests (base, overlays)
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Run the Project Locally
 
 ### Prerequisites
 - [Docker & Docker Compose](https://www.docker.com/products/docker-desktop)
-- Node.js / Go (depending on local runner requirements)
+- Node.js & npm (for microservices development)
 
-### Running Locally
-To launch the entire platform infrastructure (databases, brokers, cache) and services:
+### Launch Infrastructure
+Launch all data stores, queues, gateways, and services with a single command:
 
 ```bash
 docker-compose up --build
