@@ -1,6 +1,6 @@
 # YoYo Chat Backend
 
-YoYo Chat Backend is an event-driven microservices ecosystem engineered for ultra-low latency real-time messaging, secure user profile management, and scalable group channel operations. The system leverages independent services communicating via REST APIs and WebSockets, coordinated through a robust message broker.
+YoYo Chat is an event-driven microservices ecosystem engineered for ultra-low latency real-time messaging, secure user profile management, and scalable group channel operations. The system leverages independent services communicating via REST APIs and WebSockets, coordinated through a robust message broker.
 
 Built on a Command Query Responsibility Segregation (CQRS) architecture, the backend cleanly separates high-throughput database writes from low-latency reads. This ensures that heavy messaging operations and real-time typing indicators do not bottleneck user search or profile lookups.
 
