@@ -1,0 +1,11 @@
+# name: CI/CD 
+
+# on:
+#   push: [main, master]
+#   pull_request: [main, master]
+
+# jobs: 
+#     runs_on: ubuntu
+
+#     name: 
+#     uses: checkout@v3leatest
