@@ -1,33 +1,24 @@
 # YoYo Chat Backend
 
-YoYo Chat Backend is a modern, event-driven microservices architecture designed for low-latency real-time messaging, scalable group communication, and secure account management. It leverages a CQRS (Command Query Responsibility Segregation) pattern with asynchronous event synchronization to maintain high performance at scale.
+YoYo Chat Backend is a modern, event-driven microservices architecture designed for low-latency real-time messaging, scalable group communication, and secure account management.
 
 ## Tech Stack
 
-This project is built using a modern, distributed microservices stack designed for high throughput, real-time messaging, and comprehensive observability.
-
-### Languages & Runtimes
-* **Go** - Used for core high-performance services like gateways and message handlers.
-* **Node.js & TypeScript** - Used for business logic services.
-
-### Storage & Search
-* **PostgreSQL** - Stores credentials, session data, and normalized core profile tables.
-* **MongoDB** - Stores chat histories, channels, and conversation collections.
-* **Elasticsearch** - Handles high-performance search across messages, chats, and directory users.
-
-### Middleware & Real-Time
-* **RabbitMQ** - Acts as the event bus for async CQRS synchronization.
-* **Redis** - Used for fast caching, state management, and active user presence tracking.
-* **WebSockets** - Full-duplex connection channel for instant messaging features.
-
-### Observability & Monitoring
-* **Grafana** - Visualization dashboard for metrics, logs, and alerts.
-* **Grafana Loki** - Scalable, multi-tenant log aggregation system.
-
-### DevOps & Infrastructure
-* **Docker & Docker Compose** - Simplified multi-container local execution environment.
-* **Kubernetes** - Container orchestration with base and overlays configurations.
-* **Terraform** - Infrastructure as Code for infrastructure provisioning.
+<p align="left">
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original.svg" alt="Go" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" alt="Node.js" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" alt="TypeScript" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" alt="MongoDB" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/elasticsearch/elasticsearch-original.svg" alt="Elasticsearch" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rabbitmq/rabbitmq-original.svg" alt="RabbitMQ" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" alt="Redis" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/socketio/socketio-original.svg" alt="WebSockets" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/grafana/grafana-original.svg" alt="Grafana" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" alt="Docker" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg" alt="Kubernetes" width="40" height="40" style="margin-right: 10px;" />
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/terraform/terraform-original.svg" alt="Terraform" width="40" height="40;" />
+</p>
 
 ---
 
@@ -39,33 +30,44 @@ The visual blueprint representing user interactions, gateways, microservice boun
 
 ---
 
-## Architecture & CQRS Mechanics
-
-We implement Command Query Responsibility Segregation (CQRS) to separate heavy write transactions from highly frequent reads.
-
-All write events are pushed to PostgreSQL or MongoDB, which publish synchronization messages onto RabbitMQ. Background workers consume these events to populate highly denormalized read-views (such as conversation_view and user_search_view) instantly.
-
-### Storage Topology
-
-#### Auth Service (PostgreSQL)
-Stores login credentials, password hashes, and signup statuses.
-
-#### User Service (PostgreSQL)
-* **users**: Standardized user attributes (Source of truth).
-* **user_search_view**: Denormalized dataset utilizing GIN trigram (`pg_trgm`) indexes for instant, prefix-matching search.
-
-#### Chat Service (MongoDB)
-* **conversations**, **conversation_members**, and **messages**: Normalized collections optimized for lightning-fast command insertion.
-* **conversation_view**: Denormalized representation containing the last message payload, sender profile, and unread badges.
-
----
-
 ## Core Features
 
-* **Identity Management**: Secure registration with double-loop email verification, JWT session authentication, and self-service password recovery.
-* **Real-Time Messaging**: Websocket-multiplexed text messages, status checks (Sent, Delivered, Read), and dynamic typing signals.
-* **Group & Channels**: Multi-owner room operations including administration, member management, invitation flows, and roles.
-* **Ultra-Fast Search**: Instant directory search by username or display name utilizing specialized databases indexes.
+### Authentication
+* **Register**: Create new account using email, username, display name, and password.
+* **Verification**: Account verification via secure tokens sent to email.
+* **Credentials Validation**: Secure password hashing with support for email/username identifiers at login.
+* **Password Management**: Full password change, token-based reset triggers, and OTP retrieval flows.
+* **Session Management**: JWT token issuance at the API gateway and secure session invalidation.
+
+### User & Contacts
+* **Profiles**: Retrieve own profile and update display name or avatar metadata.
+* **Directory Search**: Instant lookup of users via username or display name.
+* **Contact Book**: Manage relations by adding or removing contacts.
+* **Access Control**: Block or unblock users to restrict communication.
+* **Account Control**: Account deactivation and suspension/deletion statuses.
+
+### Conversations (Direct Messaging)
+* **Direct Channels**: Initialize secure direct messaging channels between two users.
+* **Activity Previews**: Fetch conversation lists displaying last message preview, sender, and timestamp.
+* **Archiving & Deleting**: Leave or delete active direct conversations.
+
+### Groups & Channels
+* **Group Management**: Create new group channels and rename active channels.
+* **Membership**: Add members to group, remove members, or leave the group.
+* **Access Controls**: View complete membership lists, promote members to admin, or demote admins back to member.
+* **Group Termination**: Restrict group deletion capabilities to authorized group creators/admins.
+
+### Messaging & Real-Time Flow
+* **Message Delivery**: Send plain-text messages or upload image/file attachments.
+* **Threaded Replies**: Reply to specific messages via references.
+* **Message Statuses**: Track messaging state from sent, to delivered, to read.
+* **Lifecycle Controls**: Edit message content or soft-delete messages.
+* **Real-Time Notifications**: Multi-device typing indicators, presence tracking, and new message alerts over WebSockets.
+* **Pagination**: Cursor-based database paging to load message histories efficiently.
+
+### Observability & Search
+* **Indexed Queries**: Full-text search of messages and chats utilizing Elasticsearch.
+* **Observability Dashboard**: Metric and log visualizations through Grafana and Grafana Loki.
 
 ---
 
