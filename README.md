@@ -31,6 +31,14 @@ This project is built using a modern, distributed microservices stack designed f
 
 ---
 
+## System Design
+
+The visual blueprint representing user interactions, gateways, microservice boundaries, database splits, and message queue connections:
+
+![System Design Diagram](images/system-design.jpeg)
+
+---
+
 ## Architecture & CQRS Mechanics
 
 We implement Command Query Responsibility Segregation (CQRS) to separate heavy write transactions from highly frequent reads.
