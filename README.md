@@ -2,34 +2,32 @@
 
 YoYo Chat Backend is a modern, event-driven microservices architecture designed for low-latency real-time messaging, scalable group communication, and secure account management. It leverages a CQRS (Command Query Responsibility Segregation) pattern with asynchronous event synchronization to maintain high performance at scale.
 
----
-
 ## Tech Stack & System Architecture
 
 This project is built using a modern, distributed microservices stack designed for high throughput, real-time messaging, and comprehensive observability.
 
 ### Languages & Runtimes
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/go/go-original.svg" width="20" height="20" align="absbottom" /> **Go** - Used for core high-performance services like gateways and message handlers.
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" width="20" height="20" align="absbottom" /> **Node.js** & <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" width="20" height="20" align="absbottom" /> **TypeScript** - Used for business logic services.
+* **Go** ![Go](https://img.shields.io/badge/-Go-00ADD8?style=flat-square&logo=go&logoColor=white) - Used for core high-performance services like gateways and message handlers.
+* **Node.js** & **TypeScript** ![Node.js](https://img.shields.io/badge/-Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/-TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white) - Used for business logic services.
 
 ### Storage & Search
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg" width="20" height="20" align="absbottom" /> **PostgreSQL** - Stores credentials, session data, and normalized core profile tables.
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg" width="20" height="20" align="absbottom" /> **MongoDB** - Stores chat histories, channels, and conversation collections.
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/elasticsearch/elasticsearch-original.svg" width="20" height="20" align="absbottom" /> **Elasticsearch** - Handles high-performance search across messages, chats, and directory users.
+* **PostgreSQL** ![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-316192?style=flat-square&logo=postgresql&logoColor=white) - Stores credentials, session data, and normalized core profile tables.
+* **MongoDB** ![MongoDB](https://img.shields.io/badge/-MongoDB-4EA94B?style=flat-square&logo=mongodb&logoColor=white) - Stores chat histories, channels, and conversation collections.
+* **Elasticsearch** ![Elasticsearch](https://img.shields.io/badge/-Elasticsearch-005571?style=flat-square&logo=elasticsearch&logoColor=white) - Handles high-performance search across messages, chats, and directory users.
 
 ### Middleware & Real-Time
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/rabbitmq/rabbitmq-original.svg" width="20" height="20" align="absbottom" /> **RabbitMQ** - Acts as the event bus for async CQRS synchronization.
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" width="20" height="20" align="absbottom" /> **Redis** - Used for fast caching, state management, and active user presence tracking.
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/socketio/socketio-original.svg" width="20" height="20" align="absbottom" /> **WebSockets** - Full-duplex connection channel for instant messaging features.
+* **RabbitMQ** ![RabbitMQ](https://img.shields.io/badge/-RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white) - Acts as the event bus for async CQRS synchronization.
+* **Redis** ![Redis](https://img.shields.io/badge/-Redis-DC382D?style=flat-square&logo=redis&logoColor=white) - Used for fast caching, state management, and active user presence tracking.
+* **WebSockets** ![WebSockets](https://img.shields.io/badge/-WebSockets-010101?style=flat-square&logo=socketdotio&logoColor=white) - Full-duplex connection channel for instant messaging features.
 
 ### Observability & Monitoring
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/grafana/grafana-original.svg" width="20" height="20" align="absbottom" /> **Grafana** - Visualization dashboard for metrics, logs, and alerts.
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/grafana/grafana-original.svg" width="20" height="20" align="absbottom" /> **Grafana Loki** - Scalable, multi-tenant log aggregation system.
+* **Grafana** ![Grafana](https://img.shields.io/badge/-Grafana-F46800?style=flat-square&logo=grafana&logoColor=white) - Visualization dashboard for metrics, logs, and alerts.
+* **Grafana Loki** ![Loki](https://img.shields.io/badge/-Loki-F46800?style=flat-square&logo=grafana&logoColor=white) - Scalable, multi-tenant log aggregation system.
 
 ### DevOps & Infrastructure
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg" width="20" height="20" align="absbottom" /> **Docker** & **Docker Compose** - Simplified multi-container local execution environment.
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg" width="20" height="20" align="absbottom" /> **Kubernetes** - Container orchestration with base and overlays configurations.
-- <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/terraform/terraform-original.svg" width="20" height="20" align="absbottom" /> **Terraform** - Infrastructure as Code for infrastructure provisioning.
+* **Docker** & **Docker Compose** ![Docker](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white) - Simplified multi-container local execution environment.
+* **Kubernetes** ![Kubernetes](https://img.shields.io/badge/-Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) - Container orchestration with base and overlays configurations.
+* **Terraform** ![Terraform](https://img.shields.io/badge/-Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white) - Infrastructure as Code for infrastructure provisioning.
 
 ---
 
@@ -37,9 +35,7 @@ This project is built using a modern, distributed microservices stack designed f
 
 The visual blueprint representing user interactions, gateways, microservice boundaries, database splits, and message queue connections:
 
-<p align="center">
-  <img src="images/system-design.jpeg" alt="System Design Diagram" width="85%" />
-</p>
+![System Design Diagram](images/system-design.jpeg)
 
 ---
 
@@ -51,23 +47,25 @@ All write events are pushed to PostgreSQL or MongoDB, which publish synchronizat
 
 ### Storage Topology
 
-- **Auth Service (PostgreSQL)**
-  - Stores login credentials, password hashes, and signup statuses.
-- **User Service (PostgreSQL)**
-  - users: Standardized user attributes (Source of truth).
-  - user_search_view: Denormalized dataset utilizing GIN trigram (pg_trgm) indexes for instant, prefix-matching search.
-- **Chat Service (MongoDB)**
-  - conversations / conversation_members / messages: Normalized collections optimized for lightning-fast command insertion.
-  - conversation_view: Denormalized representation containing the last message payload, sender profile, and unread badges.
+#### Auth Service (PostgreSQL)
+Stores login credentials, password hashes, and signup statuses.
+
+#### User Service (PostgreSQL)
+* **users**: Standardized user attributes (Source of truth).
+* **user_search_view**: Denormalized dataset utilizing GIN trigram (`pg_trgm`) indexes for instant, prefix-matching search.
+
+#### Chat Service (MongoDB)
+* **conversations**, **conversation_members**, and **messages**: Normalized collections optimized for lightning-fast command insertion.
+* **conversation_view**: Denormalized representation containing the last message payload, sender profile, and unread badges.
 
 ---
 
 ## Core Features
 
-- **Identity Management**: Secure registration with double-loop email verification, JWT session authentication, and self-service password recovery.
-- **Real-Time Messaging**: Websocket-multiplexed text messages, status checks (Sent, Delivered, Read), and dynamic typing signals.
-- **Group & Channels**: Multi-owner room operations including administration, member management, invitation flows, and roles.
-- **Ultra-Fast Search**: Instant directory search by username or display name utilizing specialized databases indexes.
+* **Identity Management**: Secure registration with double-loop email verification, JWT session authentication, and self-service password recovery.
+* **Real-Time Messaging**: Websocket-multiplexed text messages, status checks (Sent, Delivered, Read), and dynamic typing signals.
+* **Group & Channels**: Multi-owner room operations including administration, member management, invitation flows, and roles.
+* **Ultra-Fast Search**: Instant directory search by username or display name utilizing specialized databases indexes.
 
 ---
 
