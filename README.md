@@ -1,8 +1,10 @@
 # YoYo Chat Backend
 
-> ### YoYo Chat Backend is a modern, event-driven microservices architecture
-> ### designed for low-latency real-time messaging, scalable group communication,
-> ### and secure account management.
+YoYo Chat Backend is an event-driven microservices ecosystem engineered for ultra-low latency real-time messaging, secure user profile management, and scalable group channel operations. The system leverages independent services communicating via REST APIs and WebSockets, coordinated through a robust message broker.
+
+Built on a Command Query Responsibility Segregation (CQRS) architecture, the backend cleanly separates high-throughput database writes from low-latency reads. This ensures that heavy messaging operations and real-time typing indicators do not bottleneck user search or profile lookups.
+
+Designed for enterprise-grade observability and seamless deployments, the infrastructure is containerized with Docker and orchestrated using Kubernetes. Centralized logging and metrics dashboards are integrated natively using Grafana and Grafana Loki for real-time monitoring.
 
 ![Go](https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white) ![Elasticsearch](https://img.shields.io/badge/Elasticsearch-005571?style=for-the-badge&logo=elasticsearch&logoColor=white) ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=for-the-badge&logo=rabbitmq&logoColor=white) ![Socket.io](https://img.shields.io/badge/Socket.io-010101?style=for-the-badge&logo=socketdotio&logoColor=white) ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white) ![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white)
 
