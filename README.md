@@ -24,7 +24,7 @@ Designed for enterprise-grade observability and seamless deployments, the infras
 
 The visual blueprint representing user interactions, gateways, microservice boundaries, database splits, and message queue connections:
 
-![System Design Diagram](docsimages/system-design.jpeg)
+![System Design Diagram](docs/images/system-design.jpeg)
 
 ---
 
